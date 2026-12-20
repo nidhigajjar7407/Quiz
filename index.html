@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app" id="startBox">
+    <h1>Ready for a little quiz?</h1>
+    <p class="intro">Multiple choice questions on everyday general knowledge. Pick your answer before the ring runs out.</p>
+
+    <ul class="facts">
+      <li><strong id="factQuestions"></strong> questions</li>
+      <li><strong id="factPer"></strong> per question</li>
+      <li><strong id="factTotal"></strong> in total</li>
+    </ul>
+
+    <button id="startBtn" class="btn main big">Start quiz</button>
+  </div>
+
+  <div class="app" id="quizBox" hidden>
+
+    <div class="top">
+      <div class="total-timer">Time left: <span id="totalTime">00:00</span></div>
+      <button id="resetBtn" class="btn small">Reset</button>
+    </div>
+
+    <div class="progress">
+      <div class="fill" id="fill"></div>
+    </div>
+    <p id="count"></p>
+
+    <div class="question-row">
+      <h2 id="question"></h2>
+
+      <div class="ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="44"></circle>
+          <circle class="bar" id="ringBar" cx="50" cy="50" r="44"></circle>
+        </svg>
+        <span id="ringNum">30</span>
+      </div>
+    </div>
+
+    <div id="options"></div>
+
+    <div class="nav">
+      <button id="prevBtn" class="btn">Previous</button>
+      <button id="nextBtn" class="btn main">Next</button>
+      <button id="submitBtn" class="btn main" hidden>Submit</button>
+    </div>
+
+  </div>
+
+  <div class="app" id="resultBox" hidden>
+    <h2>Quiz finished!</h2>
+
+    <div class="stats">
+      <div class="stat right">
+        <span>Right</span>
+        <strong id="rightCount">0</strong>
+      </div>
+      <div class="stat wrong">
+        <span>Wrong</span>
+        <strong id="wrongCount">0</strong>
+      </div>
+      <div class="stat skipped">
+        <span>Skipped</span>
+        <strong id="skippedCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Time used</span>
+        <strong id="timeUsed">00:00</strong>
+      </div>
+    </div>
+
+    <button id="againBtn" class="btn main big">Play again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
